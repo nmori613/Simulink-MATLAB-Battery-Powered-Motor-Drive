@@ -1,0 +1,65 @@
+Matlab control algorithm
+
+function [ha,hb,hc,la,lb,lc] = fcn(Q1,Q2,Q3,Q4,Q5,Q6, PWMDutyCycle)
+
+            % Update previous state
+    ha = 0;
+    hb = 0;
+    hc = 0;
+    la = 0;
+    lb = 0;
+    lc = 0;
+    
+%     pause(10e-6);
+ 
+
+
+        if Q1 == 1 && Q4 == 1
+            ha=double(1*PWMDutyCycle);
+            la=double(~PWMDutyCycle);
+            lb= 1;
+            [hb, hc, lc] = deal(0);
+
+
+        elseif Q1==1 && Q6==1
+            ha=double(1*PWMDutyCycle);
+            la=double(~PWMDutyCycle);
+            lc= 1;
+            [hb, lb, hc] = deal(0);
+
+
+        elseif Q3==1 && Q6==1
+            hb=double(1*PWMDutyCycle);
+            lb=double(~hb);
+            lc= 1;
+            [ha, la, hc] = deal(0);
+
+
+        elseif Q3==1 && Q2==1
+            hb=double(1*PWMDutyCycle);
+            lb=double(~hb);
+            la= 1;
+            [ha, lc, hc] = deal(0);
+
+        elseif Q5==1 && Q4==1
+            hc=double(1*PWMDutyCycle);
+            lc=double(~hc);
+            lb= 1;
+            [ha, la, hb] = deal(0);
+
+        elseif Q5==1 && Q2==1
+            hc=double(1*PWMDutyCycle);
+            lc=double(~hc);
+            la= 1;
+            [ha, hb, lb] = deal(0);
+
+        else
+
+        ha = 0;
+        hb = 0;
+        hc = 0;
+        la = 0;
+        lb = 0;
+        lc = 0;
+        end
+end
